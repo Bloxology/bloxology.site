@@ -57,6 +57,22 @@ npm run dev
 4. **Open in browser:**
 Navigate to `http://localhost:3000` to see the site running locally.
 
+### Google Analytics and Search Console
+
+The web app supports Google Analytics 4 and Google Search Console verification through
+Vite build-time environment variables:
+
+```bash
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
+VITE_GSC_VERIFICATION=your-search-console-verification-token
+```
+
+Set these variables in the production build environment (for example, the Vercel
+project settings) and redeploy. Analytics records SPA page views as routes change,
+while the Search Console token is added as a `google-site-verification` meta tag.
+Leave either variable unset to disable that integration. See
+`apps/web/.env.example` for the frontend configuration template.
+
 ---
 
 ## 📁 Repository Structure
