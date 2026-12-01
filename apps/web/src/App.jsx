@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Route, Routes, BrowserRouter as Router, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { WagmiProvider } from 'wagmi';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -13,6 +13,8 @@ import AnalyticsTracker from '@/components/AnalyticsTracker.jsx';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import ProtectedRoute from '@/components/ProtectedRoute.jsx';
+import Seo from '@/components/Seo.jsx';
+import { SITE_URL } from '@/lib/guides.js';
 
 const queryClient = new QueryClient();
 
@@ -39,6 +41,37 @@ import BlogPage from '@/pages/BlogPage.jsx';
 import DocumentationPage from '@/pages/DocumentationPage.jsx';
 import UnderstandingTokenSwapsLiquidityPage from '@/pages/UnderstandingTokenSwapsLiquidityPage.jsx';
 
+const PUBLIC_SEO = {
+  '/': ['Bloxology | Base DeFi App', 'Bloxology is a Base-first DeFi app for token swaps, liquidity tools, and portfolio management.'],
+  '/help': ['Bloxology Help Center', 'Find answers and support for using Bloxology DeFi tools.'],
+  '/about': ['About Bloxology', 'Learn about Bloxology, a Base-first DeFi app for swaps, liquidity, and portfolio tools.'],
+  '/contact': ['Contact Bloxology', 'Get in touch with the Bloxology team.'],
+  '/partnerships': ['Base Ecosystem Partnerships - Bloxology', 'Explore liquidity and co-marketing partnerships with Bloxology for the Base ecosystem.'],
+  '/quests': ['Quests & Rewards - Bloxology', 'Learn how Bloxology quests work, prepare for your first swap, and check campaign status and reward terms.'],
+  '/payments': ['Accept Payments - Bloxology', 'Help your small business accept digital payments with Bloxology using secure, transparent wallet-based transactions.'],
+  '/guides': ['DeFi Guides for Base Network | Bloxology', 'Educational guides on swapping, liquidity and trading on Base Mainnet with Bloxology.'],
+  '/blog': ['Bloxology Blog | Base DeFi Insights', 'Product updates, DeFi education, and practical insights from Bloxology.'],
+  '/docs': ['Bloxology Documentation', 'Documentation and learning resources for using Bloxology DeFi tools.'],
+};
+
+const PRIVATE_ROUTES = ['/login', '/dashboard', '/swap', '/liquidity', '/lock', '/settings', '/transaction/', '/debug-tokens'];
+
+const RouteSeo = () => {
+  const { pathname } = useLocation();
+  const entry = PUBLIC_SEO[pathname];
+  const isPrivate = PRIVATE_ROUTES.some((route) => pathname === route || pathname.startsWith(route));
+  const [title, description] = entry || ['Page not found | Bloxology', 'The requested Bloxology page could not be found.'];
+
+  return (
+    <Seo
+      title={title}
+      description={description}
+      url={`${SITE_URL}${pathname === '/' ? '' : pathname}`}
+      noindex={isPrivate || !entry}
+    />
+  );
+};
+
 function App() {
   return (
     <WagmiProvider config={wagmiConfig}>
@@ -46,6 +79,7 @@ function App() {
         <WalletProvider>
           <BaseAuthProvider>
             <Router>
+              <RouteSeo />
               <ScrollToTop />
               <AnalyticsTracker />
               <div className="flex flex-col min-h-screen">
