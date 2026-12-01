@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+
+Disallow: /login
 Disallow: /dashboard
 Disallow: /swap
 Disallow: /liquidity
