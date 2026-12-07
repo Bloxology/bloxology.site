@@ -2,6 +2,10 @@
   "mcpServers": {
     "forge_extension": {
       "url": "http://localhost:36859/mcp"
+    },
+    "OpenZeppelinSolidityContracts": {
+      "type": "http",
+      "url": "https://mcp.openzeppelin.com/contracts/solidity/mcp"
     }
   }
 }

@@ -1,3 +1,4 @@
 {
-  "flow.pathToFlow": "${workspaceFolder}/node_modules/.bin/flow"
+  "flow.pathToFlow": "${workspaceFolder}/node_modules/.bin/flow",
+  "openctx.enable": true
 }
