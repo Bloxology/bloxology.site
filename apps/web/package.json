@@ -91,7 +91,7 @@
     "eslint-plugin-react": "^7.37.3",
     "eslint-plugin-react-hooks": "^5.2.0",
     "globals": "^15.14.0",
-    "terser": "^5.37.0"
+    "terser": "^5.51.3"
   },
   "overrides": {
     "glob": "^10.6.0"
