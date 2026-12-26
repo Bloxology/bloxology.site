@@ -9,10 +9,10 @@
     "lint": "eslint . --quiet"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "ethers": "^6.17.0",
+    "ethers": "^6.18.0",
     "express": "^5.0.1",
     "helmet": "^8.0.0",
     "jose": "^6.2.2",
