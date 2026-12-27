@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import SignatureRequestFlowWagmi from './SignatureRequestFlowWagmi.jsx';
 import apiServerClient from '@/lib/apiServerClient.js';
 import { toast } from 'sonner';
+import { connectWalletOnce, getWalletConnectionError } from '@/utils/walletConnection.js';
 
 const WalletConnectorWagmi = ({ onSuccess }) => {
   const { connectAsync, connectors, isPending } = useConnect();
@@ -26,7 +27,7 @@ const WalletConnectorWagmi = ({ onSuccess }) => {
     }
 
     try {
-      await connectAsync({ connector: walletConnector });
+      await connectWalletOnce(() => connectAsync({ connector: walletConnector }));
       setNeedsSignature(true);
     } catch (err) {
       const message = err?.message || 'Failed to connect wallet';
@@ -34,11 +35,7 @@ const WalletConnectorWagmi = ({ onSuccess }) => {
         setNeedsSignature(true);
         return;
       }
-      if (message.toLowerCase().includes('provider not found') || message.toLowerCase().includes('connector not found')) {
-        setLocalError('No wallet provider detected in this browser. Open the site in MetaMask/Coinbase Wallet browser, or install the extension and refresh.');
-      } else {
-        setLocalError(message);
-      }
+      setLocalError(getWalletConnectionError(err));
     }
   };
 
